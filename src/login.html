@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <h1>Iniciar sesión</h1>
+    <h2>IMPORTANTE: Al iniciar sesión podrás acceder a la tabla con los usuarios que hay en data.json. depende de si accedes con Administrador 
+        o Usuario normal, podrás o no editar los usuarios desde la tabla.
+    </h2>
+    <hr>
+    <h3>Usuario admin: admin@admin.com password: admin
+        <br>
+        Usuario normal: test@test.com password: 1234
+    </h3>
+
+    <form id="formLogin">
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p id="msg"></p>
+
+    <script>
+        const form = document.getElementById('formLogin');
+        const msg = document.getElementById('msg');
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+
+            const email = form.email.value.trim();
+            const password = form.password.value.trim();
+
+            const res = await fetch('auth.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await res.json();
+
+            if (data.ok) {
+                msg.textContent = "Login correcto. Redirigiendo...";
+                window.location.href = "index.php";
+            } else {
+                msg.textContent = data.error;
+            }
+        });
+    </script>
+
+</body>
+</html>
